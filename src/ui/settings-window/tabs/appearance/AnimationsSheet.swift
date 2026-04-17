@@ -14,6 +14,8 @@ class AnimationsSheet: SheetWindow {
             rightViews: LabelAndControl.makeSwitch("fadeOutAnimation"))
         table.addRow(leftText: NSLocalizedString("Fade in animation of Preview", comment: ""),
             rightViews: LabelAndControl.makeSwitch("previewFadeInAnimation"))
+        table.addRow(leftText: NSLocalizedString("Skip macOS animation when focusing a window on another Space", comment: ""),
+            rightViews: LabelAndControl.makeSwitch("skipSpaceSwitchAnimation"))
         return table
     }
 }
