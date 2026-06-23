@@ -174,19 +174,12 @@ class LicenseManager {
     }
 
     func computeState() -> LicenseState {
-        if keychain.value(account: Self.keychainKeyAccount) != nil {
-            let lastValidationResult = defaults.bool(forKey: "lastValidationResult")
-            guard lastValidationResult else { return .trialExpired }
-            if let variant = keychain.value(account: Self.keychainVariantAccount),
-               let maxVersion = Self.versionLimitedVariants[variant] {
-                let currentVersion = currentAppVersion()
-                if currentVersion.compare(maxVersion, options: .numeric) == .orderedDescending {
-                    return .proExpired
-                }
-            }
-            return .pro
-        }
-        return computeTrialState()
+        // Personal fork: Pro is permanently unlocked. Returning .pro here is the single lever that
+        // neutralizes the whole trial/upgrade machinery — isProAvailable becomes true and isProLocked
+        // false (no ProFeature is gated, no preference is downgraded), and the ProTransition scheduler
+        // treats us as a paying user (computeNextFireDate → nil, evaluateTimedAction → .none), so none
+        // of the Day1–Day35 prompts ever fire. Server revalidation never runs (no keychain license key).
+        return .pro
     }
 
     private func computeTrialState() -> LicenseState {
