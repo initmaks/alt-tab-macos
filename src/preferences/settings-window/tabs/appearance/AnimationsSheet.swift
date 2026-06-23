@@ -5,9 +5,10 @@ class AnimationsSheet: SheetWindow {
     private static let labelDelay = NSLocalizedString("Apparition delay of Switcher", comment: "")
     private static let labelFadeOut = NSLocalizedString("Fade out animation of Switcher", comment: "")
     private static let labelFadeIn = NSLocalizedString("Fade in animation of Preview", comment: "")
+    private static let labelSkipSpaceSwitch = NSLocalizedString("Skip macOS animation when focusing a window on another Space", comment: "")
 
     /// Pre-build search index for the open-button. See `SettingsSearchIndex.sheetSearchableStrings`.
-    static let searchableStrings: [String] = [title, labelDelay, labelFadeOut, labelFadeIn]
+    static let searchableStrings: [String] = [title, labelDelay, labelFadeOut, labelFadeIn, labelSkipSpaceSwitch]
 
     override func makeContentView() -> NSView {
         let table = TableGroupView(title: Self.title, width: SheetWindow.width)
@@ -19,6 +20,7 @@ class AnimationsSheet: SheetWindow {
         table.addRow(leftText: Self.labelDelay, rightViews: [rule, indicator])
         table.addRow(leftText: Self.labelFadeOut, rightViews: LabelAndControl.makeSwitch("fadeOutAnimation"))
         table.addRow(leftText: Self.labelFadeIn, rightViews: LabelAndControl.makeSwitch("previewFadeInAnimation"))
+        table.addRow(leftText: Self.labelSkipSpaceSwitch, rightViews: LabelAndControl.makeSwitch("skipSpaceSwitchAnimation"))
         return table
     }
 }
