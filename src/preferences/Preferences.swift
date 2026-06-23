@@ -8,7 +8,7 @@ class Preferences {
             "shortcutCount": "2",
             "nextWindowGesture": GesturePreference.disabled.indexAsString,
             "focusWindowShortcut": defaultShortcut(returnKeyEquivalent()),
-            "previousWindowShortcut": defaultShortcut("⇧"),
+            "previousWindowShortcut": defaultShortcut("⇧⇥"),
             "cancelShortcut": defaultShortcut("⎋"),
             "lockSearchShortcut": defaultShortcut("Space"),
             "closeWindowShortcut": defaultShortcut("W"),
