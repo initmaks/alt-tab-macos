@@ -30,10 +30,10 @@ class Appearance {
 
     // theme: constants
     static var enablePanelShadow = true
-    static var highlightFocusedBackgroundColor: NSColor { get { NSColor.systemAccentColor.withAlphaComponent(0.2) } }
-    static var highlightHoveredBackgroundColor: NSColor { get { NSColor.systemAccentColor.withAlphaComponent(0.1) } }
-    static var highlightFocusedBorderColor: NSColor { get { NSColor.systemAccentColor } }
-    static var highlightHoveredBorderColor: NSColor { get { NSColor.systemAccentColor.withAlphaComponent(0.7) } }
+    static var highlightFocusedBackgroundColor: NSColor { get { NSColor.white.withAlphaComponent(0.2) } }
+    static var highlightHoveredBackgroundColor: NSColor { get { NSColor.white.withAlphaComponent(0.1) } }
+    static var highlightFocusedBorderColor: NSColor { get { NSColor.white } }
+    static var highlightHoveredBorderColor: NSColor { get { NSColor.white.withAlphaComponent(0.7) } }
     static var searchMatchHighlightColor: NSColor { get { NSColor.systemYellow.withAlphaComponent(0.5) } }
     static var searchMatchForegroundColor: NSColor { get { NSColor(calibratedWhite: 0.12, alpha: 1) } }
 
